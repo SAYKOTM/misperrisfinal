@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="rechazar-container">
+    <!-- Header -->
+    <div class="rechazar-header">
+        <h1>
+            <i class="fa-solid fa-times-circle"></i>
+            Rechazar Solicitud de Adopción
+        </h1>
+    </div>
+
+    <!-- Card de Confirmación -->
+    <div class="confirmacion-rechazo-card">
+        <div class="icon-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3>¿Estás seguro de rechazar esta solicitud?</h3>
+    </div>
+
+    <!-- Información de la Mascota -->
+    <div class="info-section">
+        <h4>
+            <i class="fa-solid fa-paw"></i>
+            Información de la Mascota
+        </h4>
+        <ul class="info-list">
+            <li>
+                <strong>Nombre:</strong>
+                <span class="mascota-nombre-destaque">{{ solicitud.mascota.nombre }}</span>
+            </li>
+            <li>
+                <strong>Raza:</strong>
+                <span>{{ solicitud.mascota.raza }}</span>
+            </li>
+            <li>
+                <strong>Estado actual:</strong>
+                <span class="badge-estado">{{ solicitud.mascota.get_estado_display }}</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Información del Solicitante -->
+    <div class="info-section">
+        <h4>
+            <i class="fa-solid fa-user"></i>
+            Información del Solicitante
+        </h4>
+        <ul class="info-list">
+            <li>
+                <strong>Nombre:</strong>
+                <span class="solicitante-nombre-destaque">{{ solicitud.nombre_solicitante }}</span>
+            </li>
+            <li>
+                <strong>Email:</strong>
+                <span>{{ solicitud.email_solicitante }}</span>
+            </li>
+            <li>
+                <strong>Teléfono:</strong>
+                <span>{{ solicitud.telefono_solicitante }}</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Información sobre el Rechazo -->
+    <div class="info-rechazo-card">
+        <h4>
+            <i class="fa-solid fa-info-circle"></i>
+            Al rechazar:
+        </h4>
+        <ul class="info-rechazo-list">
+            <li>La solicitud será eliminada permanentemente</li>
+            <li>La mascota volverá a estar "Disponible"</li>
+            <li>Otros usuarios podrán solicitar adoptar esta mascota</li>
+        </ul>
+    </div>
+
+    <!-- Formulario con Botones Mejorados -->
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-actions-rechazar">
+            <a href="{% url 'solicitud_list' %}" class="btn-cancelar-rechazar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Cancelar
+            </a>
+            <button type="submit" class="btn-rechazar">
+                <i class="fa-solid fa-times-circle"></i>
+                Rechazar y Eliminar
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

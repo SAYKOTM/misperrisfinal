@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Lista de Clientes - Mis Perris{% endblock %}
+
+{% block content %}
+<div class="container-clientes">
+    <div class="header-clientes">
+        <h2><i class="fa-solid fa-users"></i> Gestión de Clientes</h2>
+        <a href="{% url 'registro' %}" class="btn-submit"><i class="fa-solid fa-user-plus"></i> Registrar Nuevo Cliente</a>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                    <tr>
+                        <td>{{ cliente.Nombre_Cliente }} {{ cliente.Apellido }}</td>
+                        <td>{{ cliente.Correo }}</td>
+                        <td>{{ cliente.Telefono }}</td>
+                        <td class="actions-cell">
+                            <a href="{% url 'cliente_update' cliente.id %}" class="btn-edit" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                            <a href="{% url 'cliente_delete' cliente.id %}" class="btn-delete" title="Eliminar"><i class="fa-solid fa-trash"></i></a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-row">No hay clientes registrados.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="back-link">
+        <a href="{% url 'index' %}" class="btn-cancel"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+    </div>
+
+</div>
+{% endblock %}

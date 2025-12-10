@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}Editar Solicitud{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center; margin-top:20px;">✏ Editar Solicitud de Adopción</h2>
+
+<div style="max-width:500px; margin:auto; background:white; padding:25px;
+            border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div style="margin-bottom:15px;">
+                <label style="font-weight:bold;">{{ field.label }}</label>
+                {{ field }}
+                
+                {% if field.errors %}
+                    <p style="color:red; margin:0;">{{ field.errors }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit"
+                style="width:100%; padding:10px; background:#007bff; color:white; 
+                       border:none; border-radius:8px;">
+            Guardar Cambios
+        </button>
+
+        <a href="{% url 'solicitud_list' %}" style="display:block; text-align:center; margin-top:15px;">
+            Volver al listado
+        </a>
+    </form>
+
+</div>
+{% endblock %}

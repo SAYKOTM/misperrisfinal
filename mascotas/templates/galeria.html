@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="galeria-container">
+    
+    <!-- Header de la Galería -->
+    <div class="galeria-header">
+        <div class="header-content">
+            <h1>🐾 Nuestros Perritos en Adopción</h1>
+            <p>Encuentra a tu compañero perfecto y dale una segunda oportunidad</p>
+        </div>
+        <a href="{% url 'mascota_create' %}" class="btn-agregar">
+            <i class="fa-solid fa-plus"></i> Agregar Nueva Mascota
+        </a>
+    </div>
+
+    <!-- Filtros (Opcional para futuro) -->
+    <div class="filtros-container">
+        <div class="filtro-item">
+            <i class="fa-solid fa-filter"></i>
+            <span>Todos los perritos ({{ mascotas|length }})</span>
+        </div>
+    </div>
+
+    <!-- Galería de Mascotas -->
+    <div class="galeria-grid">
+        {% for mascota in mascotas %}
+            <div class="mascota-card">
+                <div class="mascota-imagen">
+                    {% if mascota.foto %}
+                        <img src="{% static mascota.foto %}" alt="Foto de {{ mascota.nombre }}">
+                    {% else %}
+                        <img src="{% static 'images/default.jpg' %}" alt="Imagen por defecto">
+                    {% endif %}
+                    
+                    {% if mascota.adoptado %}
+                        <div class="badge-adoptado">
+                            <i class="fa-solid fa-check-circle"></i> Adoptado
+                        </div>
+                    {% else %}
+                        <div class="badge-disponible">
+                            <i class="fa-solid fa-heart"></i> Disponible
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="mascota-info">
+                    <h2>{{ mascota.nombre }}</h2>
+                    <p class="mascota-raza">
+                        <i class="fa-solid fa-paw"></i> {{ mascota.raza }}
+                    </p>
+                    
+                    {% if mascota.descripcion %}
+                        <p class="mascota-descripcion">{{ mascota.descripcion|truncatewords:15 }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="mascota-acciones">
+                    {% if not mascota.adoptado %}
+                        <a href="{% url 'crear_solicitud' mascota.id %}" class="btn-accion btn-adoptar">
+                            <i class="fa-solid fa-heart"></i> Adoptar
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'mascota_update' mascota.id %}" class="btn-accion btn-editar">
+                        <i class="fa-solid fa-pen"></i> Editar
+                    </a>
+                    <a href="{% url 'mascota_delete' mascota.id %}" class="btn-accion btn-eliminar">
+                        <i class="fa-solid fa-trash"></i> Eliminar
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="mensaje-vacio">
+                <i class="fa-solid fa-dog fa-5x"></i>
+                <h2>No hay mascotas registradas</h2>
+                <p>Comienza agregando tu primera mascota para adopción</p>
+                <a href="{% url 'mascota_create' %}" class="btn-agregar-vacio">
+                    <i class="fa-solid fa-plus"></i> Agregar Primera Mascota
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

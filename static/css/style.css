@@ -1,0 +1,3164 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f8f9fa, #e3f2fd);
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-top: 40px;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+}
+
+nav {
+    background-color: #007bff;
+    padding: 12px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: #0056b3;
+}
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+}
+
+footer {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
+}
+
+footer a {
+    color: #ffd700;
+    text-decoration: none;
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===================================
+   LOGIN & REGISTRATION SECTION
+=================================== */
+
+.login-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-section::before {
+    content: '🐾';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.05;
+    top: -80px;
+    right: -80px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.login-section::after {
+    content: '🐾';
+    position: absolute;
+    font-size: 15rem;
+    opacity: 0.05;
+    bottom: -60px;
+    left: -60px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+.login-box {
+    background-color: #fff;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    padding: 50px 45px;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.login-logo {
+    margin-bottom: 20px;
+}
+
+.login-logo img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #667eea;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.login-logo img:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.login-box h2 {
+    color: #667eea;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.login-box h2 i {
+    margin-right: 10px;
+}
+
+.login-box p {
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* Form Styling */
+.login-box form {
+    margin-top: 25px;
+}
+
+.login-box .form-control {
+    border-radius: 12px;
+    padding: 12px 18px;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.login-box .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    outline: none;
+}
+
+.login-box label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    text-align: left;
+    display: block;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.btn-submit,
+.btn-cancel {
+    flex: 1;
+    border: none;
+    color: #fff;
+    padding: 14px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-cancel {
+    background-color: #adb5bd;
+    box-shadow: 0 4px 15px rgba(173, 181, 189, 0.3);
+}
+
+.btn-cancel:hover {
+    background-color: #6c757d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.5);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .login-box {
+        padding: 35px 25px;
+        max-width: 100%;
+    }
+
+    .login-box h2 {
+        font-size: 1.6rem;
+    }
+
+    .login-logo img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        width: 100%;
+    }
+}
+
+.mensaje-adopcion {
+    background-color: #28a745;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 600px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+
+.mascota-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+
+.mascota-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.mascota-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+.mascota-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid #007bff;
+}
+
+
+.mascota-info {
+    padding: 15px 20px 25px;
+}
+
+.mascota-info h3 {
+    color: #007bff;
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.mascota-info p {
+    color: #444;
+    margin: 5px 0;
+    font-size: 1em;
+}
+
+
+.btn-adoptar {
+    display: inline-block;
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-adoptar:hover {
+    background-color: #0056b3;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 Responsividad */
+@media (max-width: 600px) {
+    .mascota-grid {
+        padding: 15px;
+    }
+
+    .mascota-info h3 {
+        font-size: 1.2em;
+    }
+
+    .btn-adoptar {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+}
+
+
+.alert {
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin: 15px auto;
+    max-width: 400px;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+
+.alert-info {
+    background-color: #e3f2fd;
+    color: #0275d8;
+    border-left: 6px solid #007bff;
+}
+
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 6px solid #dc3545;
+}
+
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 6px solid #28a745;
+}
+
+/* 🐾 Modal del formulario */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    margin: 10% auto;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.cerrar {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+
+.cerrar:hover {
+    color: #000;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.modal-content button {
+    margin-top: 10px;
+}
+
+/* ===================================
+   HOME - ESTILOS MEJORADOS
+=================================== */
+
+.home-container {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '🐾';
+    position: absolute;
+    font-size: 15rem;
+    opacity: 0.1;
+    top: -50px;
+    right: -50px;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.95;
+}
+
+/* Sección Misión */
+.mision-section {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.mision-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.mision-section h2 i {
+    color: #e74c3c;
+    margin-right: 10px;
+}
+
+.mision-section p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Sección Acciones */
+.acciones-section {
+    background: #f8f9fa;
+    padding: 80px 20px;
+}
+
+.acciones-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.accion-card {
+    background: white;
+    border-radius: 20px;
+    padding: 50px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.accion-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.accion-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Colores específicos por card */
+.card-adopta::before {
+    background: linear-gradient(90deg, #4CAF50, #45a049);
+}
+
+.card-dona::before {
+    background: linear-gradient(90deg, #FF9800, #F57C00);
+}
+
+.card-unete::before {
+    background: linear-gradient(90deg, #2196F3, #1976D2);
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: 25px;
+    color: #667eea;
+}
+
+.card-adopta .card-icon {
+    color: #4CAF50;
+}
+
+.card-dona .card-icon {
+    color: #FF9800;
+}
+
+.card-unete .card-icon {
+    color: #2196F3;
+}
+
+.accion-card h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+}
+
+.accion-card p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn-accion {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-accion:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+    color: white;
+}
+
+/* Sección Estadísticas (Bonus) */
+.stats-section {
+    padding: 80px 20px;
+    background: white;
+}
+
+.stats-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    text-align: center;
+}
+
+.stat-item i {
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.stat-item h3 {
+    font-size: 3rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.stat-item p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .mision-section h2 {
+        font-size: 2rem;
+    }
+
+    .mision-section p {
+        font-size: 1.1rem;
+    }
+
+    .accion-card h3 {
+        font-size: 1.6rem;
+    }
+
+    .stat-item h3 {
+        font-size: 2.5rem;
+    }
+}
+
+/* ===================================
+   QUIÉNES SOMOS - ESTILOS MEJORADOS
+=================================== */
+
+.quienessomos-container {
+    width: 100%;
+}
+
+/* Hero Section */
+.quienessomos-hero {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)),
+        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200') center/cover;
+    color: white;
+    padding: 120px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.hero-overlay h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-overlay p {
+    font-size: 1.5rem;
+    opacity: 0.95;
+}
+
+/* Secciones About */
+.about-section {
+    padding: 80px 20px;
+}
+
+.about-section:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.about-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-icon {
+    font-size: 4rem;
+    color: #667eea;
+    margin-bottom: 25px;
+}
+
+.about-section h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.about-section p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* Stats Mini */
+.stats-mini {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.stat-mini-item {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stat-mini-item h3 {
+    font-size: 2.5rem;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.stat-mini-item p {
+    font-size: 1rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Valores Grid */
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.valor-item {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.valor-item:hover {
+    transform: translateY(-10px);
+}
+
+.valor-item i {
+    font-size: 3rem;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.valor-item h4 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.valor-item p {
+    font-size: 1rem;
+    color: #666;
+    margin: 0;
+}
+
+/* ===================================
+   SECCIÓN DE DONACIONES
+=================================== */
+
+.donaciones-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 100px 20px;
+    color: white;
+}
+
+.donaciones-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.donaciones-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.donaciones-header i {
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+
+.donaciones-header h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.donaciones-header p {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.95;
+}
+
+/* Opciones de Donación */
+.donaciones-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.donacion-card {
+    background: white;
+    color: #333;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.donacion-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.donacion-card.destacada {
+    background: #FFD700;
+    transform: scale(1.05);
+}
+
+.ribbon {
+    position: absolute;
+    top: 15px;
+    right: -5px;
+    background: #FF6B6B;
+    color: white;
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 5px 0 0 5px;
+}
+
+.donacion-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.donacion-card h3 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #667eea;
+}
+
+.donacion-card.destacada h3 {
+    color: #333;
+}
+
+.donacion-card p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.btn-donar {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-donar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+}
+
+/* Donación Personalizada */
+.donacion-personalizada {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.donacion-personalizada h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+.input-donacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.currency {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.input-donacion input {
+    flex: 1;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    border: 2px solid white;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.btn-donar-personalizado {
+    background: #FFD700;
+    color: #333;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-donar-personalizado:hover {
+    background: #FFC700;
+    transform: scale(1.05);
+}
+
+/* Modal de Donación */
+.modal-donacion {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content-donacion {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 500px;
+    animation: slideUp 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-icon i {
+    font-size: 5rem;
+    color: #4CAF50;
+    margin-bottom: 25px;
+}
+
+.modal-content-donacion h2 {
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.modal-content-donacion p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.mensaje-secundario {
+    font-size: 1rem !important;
+    color: #999 !important;
+}
+
+.btn-cerrar-modal {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-cerrar-modal:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+/* Mapa */
+.map-container {
+    margin-top: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .quienessomos-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-section h2 {
+        font-size: 2rem;
+    }
+
+    .donaciones-header h2 {
+        font-size: 2rem;
+    }
+
+    .input-donacion {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .input-donacion input {
+        width: 100%;
+    }
+
+    .btn-donar-personalizado {
+        width: 100%;
+    }
+}
+
+/* ===================================
+   GALERÍA DE MASCOTAS - ESTILOS MEJORADOS
+=================================== */
+
+.galeria-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header de la Galería */
+.galeria-header {
+    text-align: center;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-content h1 {
+    font-size: 3rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.header-content p {
+    font-size: 1.3rem;
+    color: #666;
+}
+
+.btn-agregar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-agregar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(76, 175, 80, 0.5);
+}
+
+/* Filtros */
+.filtros-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filtro-item {
+    background: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.filtro-item i {
+    color: #667eea;
+}
+
+/* Grid de Mascotas */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Card de Mascota */
+.mascota-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.mascota-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen de Mascota */
+.mascota-imagen {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.mascota-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.mascota-card:hover .mascota-imagen img {
+    transform: scale(1.1);
+}
+
+/* Badges */
+.badge-disponible,
+.badge-adoptado {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(10px);
+}
+
+.badge-disponible {
+    background: rgba(76, 175, 80, 0.95);
+    color: white;
+}
+
+.badge-adoptado {
+    background: rgba(255, 152, 0, 0.95);
+    color: white;
+}
+
+/* Información de Mascota */
+.mascota-info {
+    padding: 25px;
+    flex: 1;
+}
+
+.mascota-info h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.mascota-raza {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #667eea;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.mascota-descripcion {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Acciones de Mascota */
+.mascota-acciones {
+    padding: 0 20px 20px 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-accion {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.btn-adoptar {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+
+.btn-adoptar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+}
+
+.btn-editar {
+    background: linear-gradient(135deg, #FFC107, #FF9800);
+    color: #333;
+    box-shadow: 0 3px 10px rgba(255, 193, 7, 0.3);
+}
+
+.btn-editar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.5);
+}
+
+.btn-eliminar {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    box-shadow: 0 3px 10px rgba(244, 67, 54, 0.3);
+}
+
+.btn-eliminar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(244, 67, 54, 0.5);
+}
+
+/* Mensaje Vacío */
+.mensaje-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.mensaje-vacio i {
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.mensaje-vacio h2 {
+    font-size: 2rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.mensaje-vacio p {
+    font-size: 1.2rem;
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.btn-agregar-vacio {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-agregar-vacio:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(76, 175, 80, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 2rem;
+    }
+
+    .header-content p {
+        font-size: 1.1rem;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .mascota-acciones {
+        flex-direction: column;
+    }
+
+    .btn-accion {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   FORMULARIO DE ADOPCIÓN - ESTILOS MEJORADOS
+=================================== */
+
+.solicitud-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Header */
+.solicitud-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header-icon {
+    font-size: 4rem;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.solicitud-header h1 {
+    font-size: 2.8rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.solicitud-header p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* Preview de la Mascota */
+.mascota-preview {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    color: white;
+}
+
+.mascota-preview-imagen {
+    flex-shrink: 0;
+}
+
+.mascota-preview-imagen img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.mascota-preview-info h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.mascota-preview-info p {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mascota-preview-info .descripcion {
+    font-size: 1rem;
+    opacity: 0.95;
+    margin-top: 10px;
+}
+
+/* Card del Formulario */
+.formulario-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+.formulario-header {
+    text-align: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.formulario-header i {
+    font-size: 2.5rem;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.formulario-header h3 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.formulario-header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+.required {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.help-text {
+    display: block;
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Mensajes de Error */
+.error-message {
+    background: #fee;
+    color: #c33;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+/* Acciones del Formulario */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.btn-enviar,
+.btn-cancelar {
+    flex: 1;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-enviar {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.btn-enviar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(76, 175, 80, 0.5);
+}
+
+.btn-cancelar {
+    background: #f5f5f5;
+    color: #666;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-cancelar:hover {
+    background: #e0e0e0;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Información Adicional */
+.info-adicional {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.info-item {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.info-item i {
+    font-size: 2rem;
+    color: #667eea;
+    flex-shrink: 0;
+}
+
+.info-item h4 {
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.info-item p {
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .solicitud-container {
+        padding: 15px;
+    }
+
+    .solicitud-header h1 {
+        font-size: 2rem;
+    }
+
+    .mascota-preview {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .formulario-card {
+        padding: 25px 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-enviar,
+    .btn-cancelar {
+        width: 100%;
+    }
+
+    .info-adicional {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Estilos para campos de Django Form */
+.formulario-adopcion input[type="text"],
+.formulario-adopcion input[type="email"],
+.formulario-adopcion input[type="tel"],
+.formulario-adopcion input[type="number"],
+.formulario-adopcion textarea,
+.formulario-adopcion select {
+    box-sizing: border-box;
+}
+
+/* Fix para campos de Django que añaden clases extra */
+.formulario-adopcion .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ===================================
+   LOGIN - ESTILOS MEJORADOS
+=================================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+    display: flex;
+    max-width: 1000px;
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Lado Izquierdo - Branding */
+.login-side {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-side-content {
+    text-align: center;
+}
+
+.logo-circle {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-side h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.login-side p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin-bottom: 40px;
+}
+
+.stats-login {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.stat-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-login i {
+    font-size: 2rem;
+}
+
+.stat-login span {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Lado Derecho - Formulario */
+.login-form-side {
+    flex: 1;
+    padding: 60px 50px;
+    display: flex;
+    align-items: center;
+}
+
+.login-form-content {
+    width: 100%;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-header i {
+    font-size: 3rem;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.login-header h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Alertas Personalizadas */
+.alert-custom {
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+}
+
+.alert-custom i {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.error-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.error-list li {
+    margin-bottom: 5px;
+}
+
+/* Formulario */
+.login-form {
+    margin-bottom: 25px;
+}
+
+.form-group-login {
+    margin-bottom: 20px;
+}
+
+.form-group-login label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-group-login label i {
+    color: #667eea;
+}
+
+.form-group-login input[type="text"],
+.form-group-login input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group-login input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Password con toggle */
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: #667eea;
+}
+
+/* Opciones del formulario */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #666;
+}
+
+.remember-me input {
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Botones */
+.form-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-login,
+.btn-reset {
+    flex: 1;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+}
+
+.btn-reset {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.btn-reset:hover {
+    background: #e0e0e0;
+}
+
+/* Footer del login */
+.login-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.login-footer p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.login-footer a {
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-card {
+        flex-direction: column;
+        max-width: 500px;
+    }
+
+    .login-side {
+        padding: 40px 30px;
+    }
+
+    .login-form-side {
+        padding: 40px 30px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-options {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}
+
+nav ul li a[href*="login"] {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+nav ul li a[href*="login"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* ===================================
+   APROBAR SOLICITUD - ESTILOS MEJORADOS
+=================================== */
+
+.aprobar-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Header de Aprobación */
+.aprobar-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.aprobar-header h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.aprobar-header h1 i {
+    color: #4CAF50;
+}
+
+/* Card de Confirmación */
+.confirmacion-card {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid #2196F3;
+}
+
+.confirmacion-card h3 {
+    font-size: 1.8rem;
+    color: #1565C0;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.confirmacion-card .icon-warning {
+    font-size: 4rem;
+    color: #FF9800;
+    margin-bottom: 20px;
+}
+
+/* Secciones de Información */
+.info-section {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.info-section h4 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-section h4 i {
+    color: #667eea;
+    font-size: 1.8rem;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-list li {
+    padding: 12px 0;
+    font-size: 1.1rem;
+    color: #555;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.info-list li strong {
+    color: #333;
+    min-width: 140px;
+    font-weight: 600;
+}
+
+.info-list li span {
+    flex: 1;
+}
+
+/* Badge de Estado */
+.badge-estado {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+}
+
+/* Card de Advertencia/Importante */
+.advertencia-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 35px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid #FF9800;
+}
+
+.advertencia-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.advertencia-card h4 i {
+    color: #FF9800;
+    font-size: 2rem;
+}
+
+.advertencia-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.advertencia-list li {
+    padding: 12px 0;
+    font-size: 1.05rem;
+    color: #555;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.6;
+}
+
+.advertencia-list li::before {
+    content: "⚠️";
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Botones de Acción */
+.form-actions-aprobar {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.btn-cancelar-aprobar,
+.btn-aprobar {
+    flex: 1;
+    padding: 18px 35px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-cancelar-aprobar {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+}
+
+.btn-cancelar-aprobar:hover {
+    background: linear-gradient(135deg, #5a6268, #545b62);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+.btn-aprobar {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-aprobar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-aprobar:hover::before {
+    left: 100%;
+}
+
+.btn-aprobar:hover {
+    background: linear-gradient(135deg, #45a049, #3d8b40);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(76, 175, 80, 0.4);
+}
+
+.btn-aprobar i {
+    font-size: 1.3rem;
+}
+
+/* Animación de pulsación para el botón aprobar */
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 5px 30px rgba(76, 175, 80, 0.5);
+    }
+}
+
+.btn-aprobar {
+    animation: pulse 2s infinite;
+}
+
+.btn-aprobar:hover {
+    animation: none;
+}
+
+/* Estilos adicionales para mejorar la experiencia */
+.mascota-nombre-destaque {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.solicitante-nombre-destaque {
+    color: #4CAF50;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* ===================================
+   RECHAZAR SOLICITUD - ESTILOS MEJORADOS
+=================================== */
+
+.rechazar-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Header de Rechazo */
+.rechazar-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.rechazar-header h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.rechazar-header h1 i {
+    color: #f44336;
+}
+
+/* Card de Confirmación Rechazo */
+.confirmacion-rechazo-card {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid #f44336;
+}
+
+.confirmacion-rechazo-card h3 {
+    font-size: 1.8rem;
+    color: #c62828;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.confirmacion-rechazo-card .icon-warning {
+    font-size: 4rem;
+    color: #f44336;
+    margin-bottom: 20px;
+}
+
+/* Card de Información (Info) */
+.info-rechazo-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 35px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid #2196F3;
+}
+
+.info-rechazo-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.info-rechazo-card h4 i {
+    color: #2196F3;
+    font-size: 2rem;
+}
+
+.info-rechazo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-rechazo-list li {
+    padding: 12px 0;
+    font-size: 1.05rem;
+    color: #555;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.6;
+}
+
+.info-rechazo-list li::before {
+    content: "ℹ️";
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Botones de Acción Rechazo */
+.form-actions-rechazar {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.btn-cancelar-rechazar,
+.btn-rechazar {
+    flex: 1;
+    padding: 18px 35px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-cancelar-rechazar {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+}
+
+.btn-cancelar-rechazar:hover {
+    background: linear-gradient(135deg, #5a6268, #545b62);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+.btn-rechazar {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-rechazar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-rechazar:hover::before {
+    left: 100%;
+}
+
+.btn-rechazar:hover {
+    background: linear-gradient(135deg, #d32f2f, #c62828);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(244, 67, 54, 0.4);
+}
+
+.btn-rechazar i {
+    font-size: 1.3rem;
+}
+
+/* Animación de pulsación para el botón rechazar */
+@keyframes pulseRed {
+
+    0%,
+    100% {
+        box-shadow: 0 5px 20px rgba(244, 67, 54, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 5px 30px rgba(244, 67, 54, 0.5);
+    }
+}
+
+.btn-rechazar {
+    animation: pulseRed 2s infinite;
+}
+
+.btn-rechazar:hover {
+    animation: none;
+}
+
+/* ===================================
+   SOLICITUDES - MEJORAS PARA IMÁGENES
+=================================== */
+
+.imagen-mascota-solicitud {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    margin: -20px -20px 20px -20px;
+}
+
+.imagen-mascota-solicitud img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.solicitud-card:hover .imagen-mascota-solicitud img {
+    transform: scale(1.1);
+}
+
+.imagen-mascota-solicitud .badge-estado {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.imagen-mascota-solicitud .badge {
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.imagen-mascota-solicitud .estado-mascota {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.contenido-solicitud {
+    padding: 0;
+}
+
+.contenido-solicitud .nombre-mascota {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .aprobar-container,
+    .rechazar-container {
+        padding: 15px;
+    }
+
+    .aprobar-header h1,
+    .rechazar-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .confirmacion-card,
+    .confirmacion-rechazo-card {
+        padding: 25px 20px;
+    }
+
+    .info-section {
+        padding: 25px 20px;
+    }
+
+    .info-list li {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .info-list li strong {
+        min-width: auto;
+    }
+
+    .form-actions-aprobar,
+    .form-actions-rechazar {
+        flex-direction: column;
+    }
+
+    .btn-cancelar-aprobar,
+    .btn-aprobar,
+    .btn-cancelar-rechazar,
+    .btn-rechazar {
+        width: 100%;
+    }
+
+    .imagen-mascota-solicitud {
+        height: 200px;
+    }
+}
+
+/* ===================================
+   GESTIÓN DE CLIENTES
+=================================== */
+
+.container-clientes {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header-clientes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-clientes h2 {
+    font-size: 2rem;
+    color: #333;
+    margin: 0;
+}
+
+.header-clientes h2 i {
+    color: #007bff;
+    margin-right: 10px;
+}
+
+/* Tabla de Clientes */
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.list-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 600px;
+}
+
+.list-table thead {
+    background-color: #007bff;
+    color: white;
+}
+
+.list-table th,
+.list-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.list-table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.list-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.list-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Acciones */
+.actions-cell {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+}
+
+.btn-delete {
+    background-color: #dc3545;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.empty-row {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.back-link {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-clientes {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-clientes .btn-submit {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .container-clientes {
+        padding: 20px;
+        margin: 20px;
+    }
+}
+
+/* ===================================
+   GALERÍA - BOTÓN AGREGAR MASCOTA
+=================================== */
+
+.galeria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.btn-agregar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-agregar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+    color: white;
+}
+
+.btn-agregar i {
+    font-size: 1.1rem;
+}
+
+/* Botón para cuando no hay mascotas */
+.btn-agregar-vacio {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-agregar-vacio:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.7);
+    color: white;
+}
+
+.btn-agregar-vacio i {
+    font-size: 1.2rem;
+}
+
+/* Mensaje vacío */
+.mensaje-vacio {
+    text-align: center;
+    padding: 80px 20px;
+    color: #6c757d;
+}
+
+.mensaje-vacio i {
+    color: #667eea;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.mensaje-vacio h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.mensaje-vacio p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .galeria-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .btn-agregar {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ===================================
+   FORM SECTION - AGREGAR/EDITAR MASCOTA
+=================================== */
+
+.form-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.form-section::before {
+    content: '🐾';
+    position: absolute;
+    font-size: 18rem;
+    opacity: 0.05;
+    top: -70px;
+    right: -70px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.form-box {
+    background-color: #fff;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    padding: 50px 45px;
+    width: 100%;
+    max-width: 600px;
+    animation: fadeInUp 0.8s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.form-icon i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.form-header h2 {
+    color: #667eea;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.form-header h2 i {
+    margin-right: 10px;
+}
+
+.form-header p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* Form Elements */
+.form-box form {
+    margin-top: 25px;
+}
+
+.form-box .form-control,
+.form-box input[type="text"],
+.form-box input[type="email"],
+.form-box input[type="number"],
+.form-box select,
+.form-box textarea {
+    border-radius: 12px;
+    padding: 12px 18px;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.form-box .form-control:focus,
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    outline: none;
+}
+
+.form-box label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-box textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Preview Container */
+.preview-container {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    display: none;
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+/* Form Buttons */
+.form-buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.form-buttons .btn-submit,
+.form-buttons .btn-cancel {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.form-buttons .btn-submit {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.form-buttons .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.form-buttons .btn-cancel {
+    background-color: #adb5bd;
+    color: white;
+    box-shadow: 0 4px 15px rgba(173, 181, 189, 0.3);
+}
+
+.form-buttons .btn-cancel:hover {
+    background-color: #6c757d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-box {
+        padding: 35px 25px;
+        max-width: 100%;
+    }
+
+    .form-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .form-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .form-icon i {
+        font-size: 2rem;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons .btn-submit,
+    .form-buttons .btn-cancel {
+        width: 100%;
+    }
+}

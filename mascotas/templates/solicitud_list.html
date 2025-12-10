@@ -1,0 +1,483 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Solicitudes de Adopción{% endblock %}
+
+{% block content %}
+<div class="solicitudes-container">
+    <div class="solicitudes-header">
+        <h2 class="titulo-principal">🐾 Solicitudes de Adopción</h2>
+        {% if request.user.is_superuser %}
+        <a href="/api/solicitudes/" class="btn-api" target="_blank">
+            <i class="fa-solid fa-code"></i> Ver API REST
+        </a>
+        {% endif %}
+    </div>
+
+    {% if messages %}
+    <div class="mensajes-container">
+        {% for message in messages %}
+        <div class="alerta alerta-{{ message.tags }}">
+            {% if 'success' in message.tags %}
+            <i class="fa-solid fa-circle-check"></i>
+            {% elif 'error' in message.tags or 'danger' in message.tags %}
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {% else %}
+            <i class="fa-solid fa-circle-info"></i>
+            {% endif %}
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if solicitudes %}
+    <div class="solicitudes-grid">
+        {% for s in solicitudes %}
+        <div class="solicitud-card">
+
+            <div class="badge-estado">
+                {% if s.estado == 'pendiente' %}
+                <span class="badge badge-pendiente">⏳ PENDIENTE</span>
+                {% elif s.estado == 'aprobada' %}
+                <span class="badge badge-aprobada">✅ APROBADA</span>
+                {% elif s.estado == 'rechazada' %}
+                <span class="badge badge-rechazada">❌ RECHAZADA</span>
+                {% endif %}
+            </div>
+
+            <div class="estado-mascota estado-{{ s.mascota.estado }}">
+                <small>
+                    {% if s.mascota.estado == 'disponible' %}
+                    🟢 Disponible
+                    {% elif s.mascota.estado == 'reservada' %}
+                    🟡 Reservada
+                    {% elif s.mascota.estado == 'adoptada' %}
+                    🔵 Adoptada
+                    {% endif %}
+                </small>
+            </div>
+
+            <h3 class="nombre-mascota">{{ s.mascota.nombre }}</h3>
+            <p class="raza-mascota">{{ s.mascota.raza }}</p>
+
+            <hr class="separador">
+
+            <div class="info-solicitante">
+                <p><strong>👤 Solicitante:</strong> {{ s.nombre_solicitante }}</p>
+                <p><strong>📧 Email:</strong> <small>{{ s.email_solicitante }}</small></p>
+                <p><strong>📱 Teléfono:</strong> {{ s.telefono_solicitante }}</p>
+            </div>
+
+            {% if s.motivo %}
+            <div class="motivo-box">
+                <strong>💬 Motivo:</strong><br>
+                "{{ s.motivo|truncatechars:150 }}"
+            </div>
+            {% else %}
+            <p class="sin-motivo">(Sin motivo especificado)</p>
+            {% endif %}
+
+            <div class="fechas-info">
+                <p>📅 Solicitado: {{ s.fecha_solicitud|date:"d/m/Y H:i" }}</p>
+                {% if s.fecha_respuesta %}
+                <p>⏰ Procesado: {{ s.fecha_respuesta|date:"d/m/Y H:i" }}</p>
+                {% endif %}
+            </div>
+
+            {% if request.user.is_superuser and s.estado == 'pendiente' %}
+            <div class="admin-actions">
+                <p class="admin-label">👨‍💼 Gestión Admin:</p>
+
+                <a href="{% url 'solicitud_aprobar' s.id %}" class="btn btn-aprobar">
+                    ✅ Aprobar
+                </a>
+
+                <a href="{% url 'solicitud_rechazar' s.id %}" class="btn btn-rechazar">
+                    ❌ Rechazar
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="acciones-usuario">
+                {% if s.estado == 'pendiente' %}
+                <a href="{% url 'solicitud_update' s.id %}" class="btn btn-editar">
+                    ✏️ Editar
+                </a>
+
+                <form action="{% url 'solicitud_delete' s.id %}" method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-cancelar"
+                        onclick="return confirm('¿Estás seguro de cancelar esta solicitud? La mascota quedará disponible nuevamente.');">
+                        🗑️ Cancelar
+                    </button>
+                </form>
+
+                {% else %}
+                <span class="btn btn-procesada" title="Esta solicitud ya fue procesada">
+                    🔒 Procesada
+                </span>
+                {% endif %}
+            </div>
+
+        </div> {% endfor %}
+    </div> {% else %}
+    <div class="sin-solicitudes">
+        <p class="emoji">😿</p>
+        <h3>No hay solicitudes registradas</h3>
+        <p class="descripcion">
+            {% if request.user.is_superuser %}
+            Aún no se han recibido solicitudes de adopción.
+            {% else %}
+            No has enviado ninguna solicitud de adopción todavía.
+            {% endif %}
+        </p>
+        <a href="{% url 'listar_mascotas' %}" class="btn btn-ver-mascotas">
+            🐕 Ver Mascotas Disponibles
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    /* === CONTENEDOR PRINCIPAL === */
+    .solicitudes-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .titulo-principal {
+        text-align: center;
+        margin: 20px 0 30px 0;
+        color: #333;
+        font-size: 2em;
+    }
+
+    /* === HEADER CON BOTÓN API === */
+    .solicitudes-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .btn-api {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+    }
+
+    .btn-api:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        color: white;
+    }
+
+    .btn-api i {
+        font-size: 1.1rem;
+    }
+
+
+    /* === MENSAJES === */
+    .mensajes-container {
+        max-width: 800px;
+        margin: 20px auto;
+    }
+
+    .alerta {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alerta i {
+        font-size: 1.2em;
+    }
+
+    .alerta-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alerta-error,
+    .alerta-danger {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .alerta-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+    }
+
+    /* === GRID DE SOLICITUDES === */
+    .solicitudes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 25px;
+        margin: 30px 0;
+    }
+
+    /* === TARJETA DE SOLICITUD === */
+    .solicitud-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .solicitud-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* === BADGES === */
+    .badge-estado {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 0.8em;
+        font-weight: bold;
+        display: inline-block;
+    }
+
+    .badge-pendiente {
+        background: #ffc107;
+        color: #000;
+    }
+
+    .badge-aprobada {
+        background: #28a745;
+        color: #fff;
+    }
+
+    .badge-rechazada {
+        background: #dc3545;
+        color: #fff;
+    }
+
+    /* === ESTADO DE MASCOTA === */
+    .estado-mascota {
+        text-align: center;
+        margin-bottom: 10px;
+        padding: 8px;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .estado-disponible {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .estado-reservada {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .estado-adoptada {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+
+    /* === INFORMACIÓN === */
+    .nombre-mascota {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 1.5em;
+        color: #333;
+    }
+
+    .raza-mascota {
+        text-align: center;
+        color: #666;
+        margin-top: -10px;
+        font-size: 0.95em;
+    }
+
+    .separador {
+        border: none;
+        border-top: 1px solid #eee;
+        margin: 15px 0;
+    }
+
+    .info-solicitante p {
+        margin: 8px 0;
+        font-size: 0.95em;
+    }
+
+    .motivo-box {
+        background: #f3f3f3;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 0.9em;
+        margin: 15px 0;
+        line-height: 1.5;
+    }
+
+    .sin-motivo {
+        color: #999;
+        font-style: italic;
+        text-align: center;
+    }
+
+    .fechas-info {
+        font-size: 0.9em;
+        color: #555;
+        text-align: center;
+        margin: 15px 0;
+    }
+
+    .fechas-info p {
+        margin: 5px 0;
+    }
+
+    /* === ACCIONES ADMIN === */
+    .admin-actions {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 2px solid #eee;
+    }
+
+    .admin-label {
+        margin: 0 0 10px 0;
+        font-weight: bold;
+        color: #333;
+    }
+
+    /* === BOTONES === */
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        margin: 5px 3px;
+        transition: opacity 0.3s ease, transform 0.2s ease;
+        cursor: pointer;
+        border: none;
+        font-size: 0.95em;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+
+    .btn-aprobar {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-rechazar {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-editar {
+        background: #007bff;
+        color: white;
+        padding: 8px 14px;
+    }
+
+    .btn-cancelar {
+        background: #dc3545;
+        color: white;
+        padding: 8px 14px;
+    }
+
+    .btn-procesada {
+        background: #6c757d;
+        color: white;
+        cursor: not-allowed;
+        padding: 8px 14px;
+    }
+
+    .btn-procesada:hover {
+        transform: none;
+        opacity: 1;
+    }
+
+    .btn-ver-mascotas {
+        background: #007bff;
+        color: white;
+        padding: 12px 24px;
+        font-size: 1.1em;
+    }
+
+    .acciones-usuario {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    /* === SIN SOLICITUDES === */
+    .sin-solicitudes {
+        text-align: center;
+        margin: 50px auto;
+        padding: 40px;
+        background: white;
+        border-radius: 12px;
+        max-width: 600px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .sin-solicitudes .emoji {
+        font-size: 3em;
+        margin: 0;
+    }
+
+    .sin-solicitudes h3 {
+        color: #333;
+        margin: 15px 0;
+    }
+
+    .sin-solicitudes .descripcion {
+        color: #666;
+        margin: 15px 0 25px 0;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+        .solicitudes-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .solicitud-card {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin: 5px 0;
+        }
+    }
+</style>
+{% endblock %}

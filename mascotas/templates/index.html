@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+
+{% block content %}
+{% load static %}
+
+<main class="home-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">🐾 Bienvenido a Mis Perris</h1>
+            <p class="hero-subtitle">Conectando corazones con patitas que necesitan amor</p>
+        </div>
+    </section>
+
+    <!-- Nuestra Misión -->
+    <section class="mision-section">
+        <h2><i class="fa-solid fa-heart"></i> Nuestra misión</h2>
+        <p>En <strong>Mis Perris</strong> ayudamos a perritos sin hogar a encontrar una familia que los ame y los cuide. Cada adopción es una segunda oportunidad para un amigo de cuatro patas. 🐶💖</p>
+    </section>
+
+    <!-- Cards de Acciones -->
+    <section class="acciones-section">
+        <div class="acciones-grid">
+            
+            <div class="accion-card card-adopta">
+                <div class="card-icon">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <h3>Adopta</h3>
+                <p>Encuentra a tu compañero ideal y dale un hogar lleno de amor.</p>
+                <a href="{% url 'listar_mascotas' %}" class="btn-accion">Ver perritos disponibles</a>
+            </div>
+
+            <div class="accion-card card-dona">
+                <div class="card-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <h3>Dona</h3>
+                <p>Con tu ayuda podemos alimentar y cuidar a más perritos necesitados.</p>
+                <a href="{% url 'quienessomos' %}" class="btn-accion">Más información</a>
+            </div>
+
+            <div class="accion-card card-unete">
+                <div class="card-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Únete</h3>
+                <p>Forma parte de nuestra comunidad de rescatistas y voluntarios.</p>
+                <a href="{% url 'registro' %}" class="btn-accion">Registrarse ahora</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="fa-solid fa-dog fa-3x"></i>
+                <h3>150+</h3>
+                <p>Perritos adoptados</p>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-heart fa-3x"></i>
+                <h3>200+</h3>
+                <p>Familias felices</p>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-handshake fa-3x"></i>
+                <h3>50+</h3>
+                <p>Voluntarios activos</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock %}

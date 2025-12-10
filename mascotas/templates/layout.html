@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Inicio - Mis Perris{% endblock %}</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <h1><i class="fa-solid fa-paw"></i> Bienvenido a Mis Perris</h1>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav>
+        <ul>
+            <li><a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="{% url 'listar_mascotas' %}"><i class="fa-solid fa-dog"></i> Mascotas</a></li>
+            <li><a href="{% url 'quienessomos' %}"><i class="fa-solid fa-handshake"></i> Quiénes somos</a></li>
+
+            {% if user.is_authenticated %}
+            <!-- Menú para usuarios autenticados -->
+            <li><a href="{% url 'galeria' %}"><i class="fa-solid fa-image"></i> Galería Admin</a></li>
+            <li><a href="{% url 'cliente_list' %}"><i class="fa-solid fa-users"></i> Clientes</a></li>
+            <li><a href="{% url 'solicitud_list' %}"><i class="fa-solid fa-clipboard-list"></i> Solicitudes</a></li>
+            <li class="user-info">
+                <a href="#">
+                    <i class="fa-solid fa-user"></i> Usuario: {{ user.username }}
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'logout' %}">
+                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                </a>
+            </li>
+            {% else %}
+            <!-- Menú para usuarios NO autenticados -->
+            <li><a href="{% url 'registro' %}"><i class="fa-solid fa-user-plus"></i> Registro</a></li>
+            <li><a href="{% url 'login' %}"><i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Mis Perris - Todos los derechos reservados.</p>
+        <p>
+            Síguenos:
+            <a href="https://www.facebook.com" target="_blank" title="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" title="Twitter / X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </p>
+    </footer>
+</body>
+
+</html>

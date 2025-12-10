@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if mascota %}Editar{% else %}Agregar{% endif %} Mascota - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="form-box">
+        <div class="form-header">
+            <div class="form-icon">
+                <i class="fa-solid fa-dog"></i>
+            </div>
+            <h2>
+                {% if mascota %}
+                <i class="fa-solid fa-pen"></i> Editar Mascota
+                {% else %}
+                <i class="fa-solid fa-plus"></i> Agregar Nueva Mascota
+                {% endif %}
+            </h2>
+            <p class="text-muted">Completa la información de la mascota</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form|crispy }}
+
+            <div id="preview-container" class="preview-container">
+                <img id="preview" src="" alt="Vista previa" class="preview-image">
+            </div>
+
+            <div class="form-buttons">
+                <a href="{% url 'galeria' %}" class="btn-cancel">
+                    <i class="fa-solid fa-arrow-left"></i> Cancelar
+                </a>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-save"></i> Guardar
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const select = document.querySelector('select[name="foto"]');
+        const preview = document.getElementById('preview');
+        const container = document.getElementById('preview-container');
+
+        if (select) {
+            select.addEventListener('change', function () {
+                if (this.value) {
+                    preview.src = "{% static '' %}" + this.value;
+                    container.style.display = 'block';
+                } else {
+                    container.style.display = 'none';
+                }
+            });
+
+            // Show preview if there's an initial value
+            if (select.value) {
+                preview.src = "{% static '' %}" + select.value;
+                container.style.display = 'block';
+            }
+        }
+    });
+</script>
+{% endblock %}

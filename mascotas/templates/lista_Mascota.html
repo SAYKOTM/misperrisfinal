@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascotas Disponibles</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <h1><i class="fa-solid fa-paw"></i> Mascotas Disponibles</h1>
+
+    <div class="mascota-grid">
+        {% for Mascota in Mascota %}
+        <div class="mascota-card">
+            <img src="{% static Mascota.foto %}" alt="Foto de {{ Mascota.nombre }}">
+            <div class="mascota-info">
+                <h3>{{ Mascota.nombre }}</h3>
+                <p><strong>Raza:</strong> {{ Mascota.raza }}</p>
+                <p><strong>Color:</strong> {{ Mascota.color }}</p>
+
+                
+                <a href="{% url 'crear_solicitud' Mascota.id %}" class="btn-adoptar">
+                    <i class="fa-solid fa-heart"></i> Adoptar
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

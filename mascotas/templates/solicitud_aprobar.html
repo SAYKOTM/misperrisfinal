@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="aprobar-container">
+    <!-- Header -->
+    <div class="aprobar-header">
+        <h1>
+            <i class="fa-solid fa-check-circle"></i>
+            Aprobar Solicitud de Adopción
+        </h1>
+    </div>
+
+    <!-- Card de Confirmación -->
+    <div class="confirmacion-card">
+        <div class="icon-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3>¿Estás seguro de aprobar esta solicitud?</h3>
+    </div>
+
+    <!-- Información de la Mascota -->
+    <div class="info-section">
+        <h4>
+            <i class="fa-solid fa-paw"></i>
+            Información de la Mascota
+        </h4>
+        <ul class="info-list">
+            <li>
+                <strong>Nombre:</strong>
+                <span class="mascota-nombre-destaque">{{ solicitud.mascota.nombre }}</span>
+            </li>
+            <li>
+                <strong>Raza:</strong>
+                <span>{{ solicitud.mascota.raza }}</span>
+            </li>
+            <li>
+                <strong>Estado actual:</strong>
+                <span class="badge-estado">{{ solicitud.mascota.get_estado_display }}</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Información del Solicitante -->
+    <div class="info-section">
+        <h4>
+            <i class="fa-solid fa-user"></i>
+            Información del Solicitante
+        </h4>
+        <ul class="info-list">
+            <li>
+                <strong>Nombre:</strong>
+                <span class="solicitante-nombre-destaque">{{ solicitud.nombre_solicitante }}</span>
+            </li>
+            <li>
+                <strong>Email:</strong>
+                <span>{{ solicitud.email_solicitante }}</span>
+            </li>
+            <li>
+                <strong>Teléfono:</strong>
+                <span>{{ solicitud.telefono_solicitante }}</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Advertencia -->
+    <div class="advertencia-card">
+        <h4>
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Importante:
+        </h4>
+        <ul class="advertencia-list">
+            <li>La mascota será marcada como "Adoptada"</li>
+            <li>Ya no estará disponible para otras solicitudes</li>
+            <li>Esta acción no se puede deshacer fácilmente</li>
+        </ul>
+    </div>
+
+    <!-- Formulario con Botones Mejorados -->
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-actions-aprobar">
+            <a href="{% url 'solicitud_list' %}" class="btn-cancelar-aprobar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Cancelar
+            </a>
+            <button type="submit" class="btn-aprobar">
+                <i class="fa-solid fa-check-circle"></i>
+                Aprobar Adopción
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

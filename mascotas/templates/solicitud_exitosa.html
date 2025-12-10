@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block title %}Solicitud Enviada{% endblock %}
+
+{% block content %}
+<div class="mensaje-adopcion">
+    <h2>{{ mensaje }}</h2>
+    <a href="{% url 'galeria' %}" class="btn-adoptar">
+        <i class="fa-solid fa-arrow-left"></i> Volver a Mascotas
+    </a>
+</div>
+{% endblock %}

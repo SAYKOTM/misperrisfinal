@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Crear Solicitud{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center; margin-top:20px;">🐶 Solicitud de Adopción</h2>
+
+<div style="max-width:600px; margin:auto; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+
+    <p><strong>Mascota:</strong> {{ mascota.nombre }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:10px;">
+            Enviar Solicitud
+        </button>
+    </form>
+</div>
+
+{% endblock %}

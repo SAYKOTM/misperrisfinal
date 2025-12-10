@@ -1,0 +1,199 @@
+{% extends "layout.html" %}
+
+{% block content %}
+{% load static %}
+
+<main class="quienessomos-container">
+    
+    <!-- Hero Section -->
+    <section class="quienessomos-hero">
+        <div class="hero-overlay">
+            <h1>🐾 Quiénes Somos</h1>
+            <p>Salvando vidas, un perrito a la vez</p>
+        </div>
+    </section>
+
+    <!-- Nuestra Historia -->
+    <section class="about-section historia-section">
+        <div class="about-content">
+            <div class="about-icon">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <h2>Nuestra Historia</h2>
+            <p><strong>Mis Perris</strong> es una fundación sin fines de lucro dedicada al rescate y adopción de perros abandonados. 
+               Desde 2012, hemos trabajado con amor, compromiso y esperanza para mejorar la vida de los animales que más lo necesitan.</p>
+            <div class="stats-mini">
+                <div class="stat-mini-item">
+                    <h3>12+</h3>
+                    <p>Años de experiencia</p>
+                </div>
+                <div class="stat-mini-item">
+                    <h3>500+</h3>
+                    <p>Perritos rescatados</p>
+                </div>
+                <div class="stat-mini-item">
+                    <h3>400+</h3>
+                    <p>Adopciones exitosas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuestra Misión -->
+    <section class="about-section mision-section">
+        <div class="about-content">
+            <div class="about-icon">
+                <i class="fa-solid fa-bone"></i>
+            </div>
+            <h2>Nuestra Misión</h2>
+            <p>Promover la adopción responsable y el bienestar animal, educando a la comunidad sobre el respeto, cuidado y protección de las mascotas. 
+               Cada peludo merece una segunda oportunidad.</p>
+            
+            <div class="valores-grid">
+                <div class="valor-item">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <h4>Compromiso</h4>
+                    <p>Dedicación total al bienestar animal</p>
+                </div>
+                <div class="valor-item">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                    <h4>Amor</h4>
+                    <p>Cada perrito recibe cariño incondicional</p>
+                </div>
+                <div class="valor-item">
+                    <i class="fa-solid fa-handshake-angle"></i>
+                    <h4>Responsabilidad</h4>
+                    <p>Adoptantes comprometidos y conscientes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Donaciones -->
+    <section id="donaciones" class="donaciones-section">
+        <div class="donaciones-content">
+            <div class="donaciones-header">
+                <i class="fa-solid fa-hand-holding-heart fa-3x"></i>
+                <h2>Ayúdanos a Seguir Salvando Vidas</h2>
+                <p>Tu donación nos permite rescatar, alimentar y cuidar a más perritos en situación de calle. 
+                   Cada aporte, por pequeño que sea, hace una gran diferencia.</p>
+            </div>
+
+            <div class="donaciones-opciones">
+                <div class="donacion-card" data-monto="5000">
+                    <div class="donacion-icon">🐕</div>
+                    <h3>$5.000</h3>
+                    <p>1 día de alimento para 1 perrito</p>
+                    <button class="btn-donar" onclick="realizarDonacion(5000)">Donar</button>
+                </div>
+
+                <div class="donacion-card destacada" data-monto="15000">
+                    <div class="ribbon">Más popular</div>
+                    <div class="donacion-icon">🐕‍🦺</div>
+                    <h3>$15.000</h3>
+                    <p>1 semana de alimento para 1 perrito</p>
+                    <button class="btn-donar" onclick="realizarDonacion(15000)">Donar</button>
+                </div>
+
+                <div class="donacion-card" data-monto="50000">
+                    <div class="donacion-icon">🏥</div>
+                    <h3>$50.000</h3>
+                    <p>Atención veterinaria para 1 perrito</p>
+                    <button class="btn-donar" onclick="realizarDonacion(50000)">Donar</button>
+                </div>
+            </div>
+
+            <div class="donacion-personalizada">
+                <h3>¿Quieres donar otro monto?</h3>
+                <div class="input-donacion">
+                    <span class="currency">$</span>
+                    <input type="number" id="montoPersonalizado" placeholder="Ingresa el monto" min="1000" step="1000">
+                    <button class="btn-donar-personalizado" onclick="realizarDonacionPersonalizada()">
+                        <i class="fa-solid fa-heart"></i> Donar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuestra Ubicación -->
+    <section class="about-section ubicacion-section">
+        <div class="about-content">
+            <div class="about-icon">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h2>Nuestra Ubicación</h2>
+            <p>Nos encontramos en Santiago de Chile, Región Metropolitana. Ven a visitarnos y conoce a nuestros adorables perritos listos para encontrar un hogar ❤️</p>
+            
+            <div class="map-container">
+                <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.5566219573946!2d-70.62457472482056!3d-33.41084439750124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662cb719ae56b61%3A0x3e6e96b456a4f512!2sAv.%20Am%C3%A9rico%20Vespucio%200315%2C%20La%20Granja%2C%20Regi%C3%B3n%20Metropolitana%2C%20Chile!5e0!3m2!1ses-419!2scl!4v1730142425000!5m2!1ses-419!2scl" 
+                width="100%" 
+                height="400" 
+                style="border:0; border-radius: 15px;" 
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Modal de Confirmación de Donación -->
+<div id="modalDonacion" class="modal-donacion">
+    <div class="modal-content-donacion">
+        <div class="modal-icon">
+            <i class="fa-solid fa-heart-circle-check"></i>
+        </div>
+        <h2>¡Gracias por tu generosidad!</h2>
+        <p id="mensajeDonacion">Tu donación de <strong>$<span id="montoDonado"></span></strong> nos ayudará a seguir salvando vidas.</p>
+        <p class="mensaje-secundario">Recibirás un correo de confirmación en breve.</p>
+        <button class="btn-cerrar-modal" onclick="cerrarModal()">
+            <i class="fa-solid fa-check"></i> Aceptar
+        </button>
+    </div>
+</div>
+
+<script>
+function realizarDonacion(monto) {
+    document.getElementById('montoDonado').textContent = monto.toLocaleString('es-CL');
+    document.getElementById('modalDonacion').style.display = 'flex';
+    
+    // Animación de confetti (opcional)
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    }, 200);
+}
+
+function realizarDonacionPersonalizada() {
+    const monto = document.getElementById('montoPersonalizado').value;
+    
+    if (!monto || monto < 1000) {
+        alert('Por favor ingresa un monto mínimo de $1.000');
+        return;
+    }
+    
+    realizarDonacion(parseInt(monto));
+    document.getElementById('montoPersonalizado').value = '';
+}
+
+function cerrarModal() {
+    document.getElementById('modalDonacion').style.display = 'none';
+}
+
+// Cerrar modal al hacer clic fuera
+window.onclick = function(event) {
+    const modal = document.getElementById('modalDonacion');
+    if (event.target == modal) {
+        cerrarModal();
+    }
+}
+</script>
+
+{% endblock %}

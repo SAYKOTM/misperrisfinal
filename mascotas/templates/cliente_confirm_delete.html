@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Eliminación</title>
+    <link rel="stylesheet" href="{% static 'css/style_userRegistration.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="alert-info">CONFIRMAR ELIMINACIÓN</div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="alert-danger">
+                <p>¿Estás seguro de que deseas eliminar al cliente 
+                <strong>"{{ cliente.Nombre_Cliente }} {{ cliente.Apellido }}"</strong>?</p>
+                <p>Esta acción no se puede deshacer.</p>
+            </div>
+            
+            <input type="submit" value="SÍ, ELIMINAR">
+            <a href="{% url 'cliente_list' %}" class="btn-cancel-like">CANCELAR</a>
+        </form>
+
+    </div>
+</body>
+</html>
